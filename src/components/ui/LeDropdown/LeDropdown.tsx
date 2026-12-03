@@ -110,7 +110,8 @@ const LeDropdown: React.FC<LeDropdownProps> = ({
         top: direction === 'up' ? coords.top - 4 : direction === 'down' ? coords.top + 52 + 4 : coords.top, // 52 is standard height (3.25rem * 16)
         width: direction === 'left' || direction === 'right' ? 'max-content' : coords.width,
         transform: direction === 'up' ? 'translateY(-100%)' : direction === 'left' ? 'translateX(-100%)' : 'none',
-        zIndex: 10000,
+        // Above sheet/modal overlays (99999) — the panel is portaled to <body>
+        zIndex: 1000000,
       }}
     >
       <div
